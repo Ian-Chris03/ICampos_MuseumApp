@@ -243,6 +243,7 @@ fun TicketSelector(
                 contentPadding = PaddingValues(0.dp)
             ) { Text("−", fontSize = 24.sp, color = Color(0xFFD29F1B)) }
 
+
             Text(
                 count.toString(),
                 fontSize = 24.sp,
@@ -258,10 +259,11 @@ fun TicketSelector(
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFD29F1B)),
                 border = BorderStroke(1.dp, Color(0xFFD29F1B)),
                 contentPadding = PaddingValues(0.dp)
-            ) { Text("+", fontSize = 24.sp, color = Color(0xFFD29F1B)) }
+            ) { Text("+", fontSize = 25.sp, color = Color(0xFFD29F1B)) }
         }
     }
 }
+
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, backgroundColor = 0xFF000000)
