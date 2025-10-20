@@ -36,10 +36,11 @@ class TicketingActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             IamCampos_MuseumAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Ticketing(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                    Ticketing()
                 }
             }
         }
@@ -49,9 +50,9 @@ class TicketingActivity : ComponentActivity() {
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Ticketing(modifier: Modifier = Modifier) {
-    var generalAdmissionCount by remember { mutableStateOf(0) }
-    var freeTicketCount by remember { mutableStateOf(0) }
+fun Ticketing() {
+    var generalAdmissionCount by remember { mutableIntStateOf(0) }
+    var freeTicketCount by remember { mutableIntStateOf(0) }
 
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = Instant.now()
@@ -67,7 +68,7 @@ fun Ticketing(modifier: Modifier = Modifier) {
     val totalPrice = generalAdmissionCount * 500
 
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
     ) {
@@ -75,6 +76,7 @@ fun Ticketing(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
         ) {
             // Header
             Box(
@@ -84,32 +86,31 @@ fun Ticketing(modifier: Modifier = Modifier) {
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.background),
+                    painter = painterResource(id = R.drawable.backgrounds),
                     contentDescription = "Museum",
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(230.dp),
                     contentScale = ContentScale.Crop
                 )
+                // Black overlay
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)
-                            )
-                        )
+                        .fillMaxWidth()
+                        .height(230.dp)
+                        .background(Color.Black.copy(alpha = 0.7f))
                 )
                 Text(
                     "Official\nTicketing Service",
                     fontSize = 32.sp,
+                    fontFamily = playfairdisplayregular,
                     color = Color.White,
                     textAlign = TextAlign.Center,
                     lineHeight = 36.sp
                 )
             }
 
-            // Content
+            // Inner container for date and ticket types
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -117,6 +118,9 @@ fun Ticketing(modifier: Modifier = Modifier) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 DatePicker(
+                    modifier = Modifier
+                        .padding(0.dp)
+                        .fillMaxWidth(),
                     state = datePickerState,
                     title = null,
                     showModeToggle = false,
@@ -124,10 +128,14 @@ fun Ticketing(modifier: Modifier = Modifier) {
                         Text(
                             "1. Date to Visit",
                             fontSize = 26.sp,
-                            color = Color(0xFFD29F1B)
+                            fontFamily = playfairdisplayregular,
+                            color = Color.White
                         )
                     },
                     colors = DatePickerDefaults.colors(
+                        titleContentColor = Color(0xFFD29F1B),
+                        headlineContentColor = Color(0xFFD29F1B),
+                        weekdayContentColor = Color(0xFFD29F1B),
                         containerColor = Color.Transparent,
                         dayContentColor = Color.White,
                         todayContentColor = Color(0xFFD29F1B),
@@ -143,6 +151,7 @@ fun Ticketing(modifier: Modifier = Modifier) {
                 Text(
                     "2. Number of Tickets",
                     fontSize = 26.sp,
+                    fontFamily = playfairdisplayregular,
                     color = Color(0xFFD29F1B),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -152,7 +161,7 @@ fun Ticketing(modifier: Modifier = Modifier) {
                 // General Admission Ticket
                 TicketSelector(
                     title = "General Admission",
-                    price = "₱500",
+                    price = "P500",
                     count = generalAdmissionCount,
                     onIncrement = { generalAdmissionCount++ },
                     onDecrement = { if (generalAdmissionCount > 0) generalAdmissionCount-- }
@@ -162,7 +171,8 @@ fun Ticketing(modifier: Modifier = Modifier) {
 
                 Divider(
                     color = Color(0xFFD29F1B).copy(alpha = 0.3f),
-                    thickness = 1.dp
+                    thickness = 1.dp,
+                    modifier = Modifier.padding(vertical = 10.dp)
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -181,7 +191,7 @@ fun Ticketing(modifier: Modifier = Modifier) {
             }
         }
 
-        // Bottom bar
+        // Bottom bar for totals
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -192,19 +202,23 @@ fun Ticketing(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "Total: ₱$totalPrice",
+                "Total: P$totalPrice",
                 fontSize = 26.sp,
-                color = Color.Black
+                fontFamily = playfairdisplayregular,
+                color = Color.Black,
+                fontWeight = FontWeight.Normal
             )
             Button(
                 modifier = Modifier.padding(5.dp),
-                onClick = { /* Checkout logic here */ },
+                onClick = { /* TODO */ },
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
             ) {
                 Text(
                     "Checkout",
                     fontSize = 20.sp,
-                    color = Color(0xFFD29F1B)
+                    fontFamily = playfairdisplayregular,
+                    color = Color(0xFFD29F1B),
+                    fontWeight = FontWeight.Normal
                 )
             }
         }
@@ -221,13 +235,28 @@ fun TicketSelector(
     priceColor: Color = Color.White
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 18.sp, color = Color.White, lineHeight = 22.sp)
-            Text(price, fontSize = 22.sp, color = priceColor)
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                title,
+                fontSize = 18.sp,
+                fontFamily = playfairdisplayregular,
+                color = Color.White,
+                lineHeight = 22.sp
+            )
+            Text(
+                price,
+                fontSize = 22.sp,
+                fontFamily = playfairdisplayregular,
+                color = priceColor,
+                fontWeight = FontWeight.Normal
+            )
         }
 
         Row(
@@ -238,14 +267,23 @@ fun TicketSelector(
                 onClick = onDecrement,
                 modifier = Modifier.size(50.dp),
                 shape = MaterialTheme.shapes.extraLarge,
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFD29F1B)),
-                border = BorderStroke(1.dp, Color(0xFFD29F1B)),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = Color(0xFFD29F1B)
+                ),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD29F1B)),
                 contentPadding = PaddingValues(0.dp)
-            ) { Text("−", fontSize = 24.sp, color = Color(0xFFD29F1B)) }
+            ) {
+                Text(
+                    "−",
+                    fontSize = 24.sp,
+                    color = Color(0xFFD29F1B)
+                )
+            }
 
             Text(
                 count.toString(),
-                fontSize = 24.sp,
+                fontSize = 23.sp,
+                fontFamily = playfairdisplayregular,
                 color = Color.White,
                 modifier = Modifier.widthIn(min = 30.dp),
                 textAlign = TextAlign.Center
@@ -255,10 +293,18 @@ fun TicketSelector(
                 onClick = onIncrement,
                 modifier = Modifier.size(50.dp),
                 shape = MaterialTheme.shapes.extraLarge,
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFD29F1B)),
-                border = BorderStroke(1.dp, Color(0xFFD29F1B)),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = Color(0xFFD29F1B)
+                ),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD29F1B)),
                 contentPadding = PaddingValues(0.dp)
-            ) { Text("+", fontSize = 24.sp, color = Color(0xFFD29F1B)) }
+            ) {
+                Text(
+                    "+",
+                    fontSize = 24.sp,
+                    color = Color(0xFFD29F1B)
+                )
+            }
         }
     }
 }

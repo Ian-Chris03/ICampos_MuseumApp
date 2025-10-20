@@ -40,7 +40,6 @@ class ExploreActivity : ComponentActivity() {
         }
     }
 }
-
 @Composable
 fun ExploreScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -51,7 +50,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             .background(Color.Black)
             .padding(horizontal = 16.dp, vertical = 24.dp)
     ) {
-
+        // Header
         Text(
             text = "Explore",
             fontFamily = playfairdisplayregular,
@@ -61,6 +60,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
+        // Divider
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -68,12 +68,15 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                 .background(Color.Gray)
         )
 
+        // Upcoming Event row
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
+
+
         ) {
             Text(
                 text = "Upcoming Event",
@@ -104,14 +107,17 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             }
         }
 
+
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Event Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = Color.Transparent)
         ) {
             Column {
+                // Event image
                 Image(
                     painter = painterResource(id = R.drawable.renaissance),
                     contentDescription = "Renaissance Exhibition",
@@ -122,6 +128,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     contentScale = ContentScale.Crop
                 )
 
+                // Event details
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -164,7 +171,6 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                             fontWeight = FontWeight.Normal,
                             modifier = Modifier.padding(bottom = 6.dp)
                         )
-
                         Text(
                             text = "9:00 AM - 6:00 PM",
                             fontFamily = optima,
@@ -190,6 +196,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     }
                 }
 
+                // Visit Gallery button
                 Button(
                     onClick = { /* TODO: Visit gallery action */ },
                     modifier = Modifier
@@ -217,8 +224,11 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
         }
 
         Spacer(modifier = Modifier.height(24.dp))
+
+
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable

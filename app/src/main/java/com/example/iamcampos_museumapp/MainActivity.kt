@@ -29,7 +29,7 @@ import com.example.iamcampos_museumapp.ui.theme.IamCampos_MuseumAppTheme
 
 // ✅ Load custom fonts from res/font folder
 val playfairdisplayregular = FontFamily(Font(R.font.playfairdisplayregular))
-val optima = FontFamily(Font(R.font.optima_regular))
+val optima = FontFamily(Font(R.font.optima))
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
