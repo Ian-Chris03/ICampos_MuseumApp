@@ -3,6 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.example.iamcampos_museumapp">
 
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -34,6 +38,18 @@
         <!-- TICKETING PAGE -->
         <activity
             android:name=".TicketingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.IamCampos_MuseumApp" />
+
+        <!-- EXHIBIT PAGE -->
+        <activity
+            android:name=".ExhibitActivity"
+            android:exported="false"
+            android:theme="@style/Theme.IamCampos_MuseumApp" />
+
+        <!-- ARTWORK DETAIL PAGE -->
+        <activity
+            android:name=".ArtworkDetailActivity"
             android:exported="false"
             android:theme="@style/Theme.IamCampos_MuseumApp" />
 

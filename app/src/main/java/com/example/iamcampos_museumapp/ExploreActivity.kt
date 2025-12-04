@@ -191,7 +191,10 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                 }
 
                 Button(
-                    onClick = { /* TODO: Visit gallery action */ },
+                    onClick = {
+                        val intent = Intent(context, ExhibitActivity::class.java)
+                        context.startActivity(intent)
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
